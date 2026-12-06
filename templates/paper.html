@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../paper.css">
+</head>
+<body>
+<main>
+<a class="back" href="../" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+<header class="card">
+<p class="where"><img src="../assets/logos/{{logo}}" alt="">{{venue}}</p>
+<h1>{{title}}</h1>
+<p class="authors">{{authors}}</p>
+</header>
+<ul class="tabs">
+{{tabs}}
+</ul>
+{{teaser}}<section class="card abstract">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/></svg>Abstract</h2>
+{{abstract}}
+</section>
+{{video}}</main>
+<template id="bibtex">{{bibtex}}</template>
+<script src="../copy.js"></script>
+</body>
+</html>

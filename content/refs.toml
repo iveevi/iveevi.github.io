@@ -1,0 +1,15 @@
+[people]
+"Sai Praveen Bangaru" = "https://people.csail.mit.edu/sbangaru/"
+"Ravi Ramamoorthi" = "https://cseweb.ucsd.edu/~ravir/"
+"Tzu-Mao Li" = "https://cseweb.ucsd.edu/~tzli/"
+"Jonathan Ragan-Kelley" = "https://people.csail.mit.edu/jrk/"
+"Frédo Durand" = "https://people.csail.mit.edu/fredo/"
+
+[logos]
+mit = { file = "MIT.svg", name = "MIT" }
+cra = { file = "CRA-mark.png", name = "CRA" }
+ucsd = { file = "UCSD.svg", name = "UC San Diego" }
+nvidia = { file = "NVIDIA-mark.png", name = "NVIDIA" }
+siggraph = { file = "SIGGRAPH-mark.png" }
+cvf = { file = "CVF-mark.png" }
+preprint = { file = "preprint.svg" }

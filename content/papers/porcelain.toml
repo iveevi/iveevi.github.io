@@ -1,0 +1,9 @@
+title = "A Lattice Algebra for Execution-Safe Parallel Programming"
+year = 2026
+authors = ["Venkataram Sivaram", "Sai Praveen Bangaru", "Jonathan Ragan-Kelley", "Frédo Durand"]
+venue = "Preprint"
+logo = "preprint"
+link = "assets/papers/porcelain/preprint.pdf"
+thumb = "porcelain.webp"
+areas = { systems = 1 }
+summary = "This paper generalizes the coupling of compute hierarchies with intrinsics and provides a programmatic abstraction for parallel programming on arbitrary hardware."

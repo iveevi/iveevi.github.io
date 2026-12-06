@@ -1,0 +1,166 @@
+main {
+    box-sizing: border-box;
+    max-width: 56em;
+    margin: 0 auto;
+    padding: 1.25em;
+    display: grid;
+    gap: 1.25em;
+}
+
+.back {
+    display: grid;
+    place-items: center;
+    justify-self: start;
+    box-sizing: border-box;
+    width: 2.2em;
+    height: 2.2em;
+    margin-bottom: -0.4em;
+    padding: 0.45em;
+    border: 2px solid var(--title);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paper) 60%, transparent);
+    color: var(--title);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.back:hover,
+.back:focus-visible {
+    background: var(--title);
+    color: var(--paper);
+}
+
+.back svg {
+    width: 100%;
+    height: 100%;
+}
+
+h1 {
+    font-size: 1.6em;
+    line-height: 1.2;
+    margin: 0 0 0.3em;
+}
+
+.authors {
+    margin: 0;
+}
+
+header .where {
+    width: auto;
+    gap: 0.5em;
+    margin: calc(-1.25em / 0.85) calc(-1em / 0.85) calc(1em / 0.85);
+    padding: 0.4em calc(1em / 0.85);
+    border-bottom: 1px solid var(--rail);
+    border-radius: 3px 3px 0 0;
+    background: color-mix(in srgb, var(--title) 8%, transparent);
+}
+
+header .where::before {
+    content: none;
+}
+
+header .where img {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+header.card {
+    position: relative;
+    z-index: 1;
+}
+
+.tabs {
+    list-style: none;
+    display: flex;
+    gap: 0.3em;
+    margin: calc(-1.25em - 2px) 0 0 1em;
+    padding: 0;
+    container-type: inline-size;
+}
+
+.tabs a,
+.tabs button {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2em 0.75em 0.3em 0.6em;
+    padding-top: 0.35em;
+    border: 2px solid color-mix(in srgb, var(--title) 80%, black);
+    border-top: 0;
+    border-radius: 0 0 0.6em 0.6em;
+    background: linear-gradient(color-mix(in srgb, var(--title) 75%, black), var(--title) 45%);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--paper) 12%, transparent),
+        0 3px 6px color-mix(in srgb, var(--ink) 35%, transparent);
+    color: var(--paper);
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: padding 0.15s, margin 0.15s, background-color 0.2s;
+}
+
+.tabs a:hover,
+.tabs a:focus-visible,
+.tabs button:hover,
+.tabs button:focus-visible,
+.tabs button.done {
+    background: linear-gradient(color-mix(in srgb, var(--accent) 70%, black), var(--accent) 45%);
+    padding-top: 0.5em;
+    margin-bottom: -0.15em;
+}
+
+.tabs svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+.media {
+    position: relative;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+}
+
+.media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--title);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.media > h2 {
+    margin: 0;
+}
+
+.media > img,
+.media > video {
+    display: block;
+    width: 100%;
+}
+
+.abstract p {
+    margin: 0 0 0.8em;
+}
+
+.abstract p:last-child {
+    margin: 0;
+}
+
+@container (max-width: 28em) {
+    .tabs a,
+    .tabs button {
+        padding: 0.35em 0.7em 0.45em;
+    }
+
+    .tabs span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,131 @@
+name = "Venkataram Sivaram"
+photo = "face-nord.png"
+email = "iveevi@mit.edu"
+github = "iveevi"
+linkedin = "venkataram-sivaram-65a36a226"
+
+bio = [
+"""
+Hi! I’m a second-year PhD student at the Computer Science and Artificial Intelligence Lab (CSAIL) at MIT, \
+advised by Professors [Fredo Durand](https://people.csail.mit.edu/fredo/) and \
+[Jonathan Ragan-Kelley](https://people.csail.mit.edu/jrk/). Previously, I was advised by Professors \
+[Ravi Ramamoorthi](https://cseweb.ucsd.edu/~ravir) and [Tzu-Mao Li](https://cseweb.ucsd.edu/~tzli/) at the \
+[Center for Visual Computing](https://visualcomputing.ucsd.edu/index.shtml) at UC San Diego. I graduated from \
+UC San Diego in Spring 2025, earning a B.S. in Computer Science with Honors (highest distinction) and a minor in Mathematics.
+""",
+"""
+I’m passionate about getting pretty images onto a screen (fast!) and the programs we write to do it. \
+To this end, my research interests span a couple of areas within and adjacent to computer graphics: \
+[appearance modeling](area:appearance), as a foundation for accurately mimicking the natural world; \
+[real-time rendering](area:realtime), to translate these models into tractable algorithms for interactive applications; \
+[neural graphics](area:neural), which seeks further to optimize visual fidelity or performance with data-driven methods; \
+and most recently, [programming systems](area:systems) to make it easier to write correct and performant programs \
+for all of these use cases.
+""",
+"""
+I have reviewed articles for [ACM SIGGRAPH](https://www.siggraph.org/), [ACM SIGGRAPH Asia](https://asia.siggraph.org/), \
+[ACM Transactions on Graphics](https://dl.acm.org/journal/tog) and [Eurographics](https://www.eg.org/).
+""",
+]
+
+research = ["porcelain", "rcgp", "glow", "surfels", "ngf", "restir"]
+
+[[awards]]
+year = 2025
+title = "EECS Great Educators Fellowship"
+where = "Massachusetts Institute of Technology"
+logo = "mit"
+
+[[awards]]
+year = 2025
+title = "[Outstanding Undergraduate Researcher Award](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/)"
+where = "Computing Research Association"
+logo = "cra"
+
+[[awards]]
+year = 2024
+title = "[CSE Undergraduate Student Award for Excellence in Research](https://cse.ucsd.edu/undergraduate/cse-undergraduate-student-awards)"
+where = "UC San Diego, CSE Department"
+logo = "ucsd"
+
+[[awards]]
+year = 2024
+title = "[Outstanding Undergraduate Researcher Award, Honorable Mention](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/#tab-id-2)"
+where = "Computing Research Association"
+logo = "cra"
+
+[[experience]]
+year = 2026
+season = "Summer"
+role = "Research Intern"
+team = "Real-Time Rendering Group"
+where = "NVIDIA"
+logo = "nvidia"
+
+[[experience]]
+year = 2025
+season = "Summer"
+role = "3D Graphics Software Intern"
+team = "Slang Compiler Team"
+where = "NVIDIA"
+logo = "nvidia"
+
+[[experience]]
+year = 2025
+season = "Winter"
+role = "Teaching Assistant"
+team = "Computer Graphics (CSE 167)"
+where = "UC San Diego"
+logo = "ucsd"
+
+[[experience]]
+year = 2024
+season = "Fall"
+role = "Teaching Assistant"
+team = "Computer Graphics (CSE 167)"
+where = "UC San Diego"
+logo = "ucsd"
+
+[[experience]]
+year = 2024
+season = "Summer"
+role = "3D Graphics Software Intern"
+team = "Slang Compiler Team"
+where = "NVIDIA"
+logo = "nvidia"
+
+[[other_work]]
+year = 2025
+title = "Projective Shape Metamorphosis With Optimal Transport"
+link = "assets/other/Butterfly.pdf"
+thumb = "butterfly.webp"
+where = "Undergraduate Honors Thesis"
+logo = "ucsd"
+summary = "Casting silhouette matching as optimal transport in image space recovers shape motion even when the source and target silhouettes do not overlap."
+
+[[other_work]]
+year = 2024
+title = "TokenFormer: A Scalable Architecture For Transformers"
+link = "assets/other/TokenFormer.pdf"
+thumb = "tokenformer.webp"
+where = "UC San Diego / LIGN 167"
+logo = "ucsd"
+summary = "This report studies and reimplements TokenFormer, which scales transformers by treating model parameters as tokens."
+
+[[other_work]]
+year = 2023
+title = "Mamba: A Global Illumination Solution for Diffuse and Specular Radiance"
+link = "assets/other/Mamba_GI.pdf"
+thumb = "mamba.webp"
+where = "UC San Diego / CSE 168"
+logo = "ucsd"
+summary = "Storing irradiance probes in sparse hash grids allows for denser probes without significantly sacrificing performance."
+
+[[other_work]]
+year = 2022
+title = "World Space Spatio-Temporal Reuse"
+link = "assets/other/World_Space_Spatiotemporal_Reuse.pdf"
+thumb = "wssr.webp"
+where = "UC San Diego / CSE 294"
+logo = "ucsd"
+summary = "This project performs ReSTIR's spatial and temporal reuse in world space, with reservoirs stored in a k-d tree or a uniform grid."

@@ -1,0 +1,109 @@
+@font-face {
+    font-family: "CaskaydiaCove";
+    src: url("assets/fonts/caskaydia-cove.woff2") format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --paper: #eceff4;
+    --ink: #2e3440;
+    --muted: #7b88a1;
+    --accent: #5e81ac;
+    --title: #4c566a;
+    --rail: color-mix(in srgb, #4c566a 35%, transparent);
+    --backdrop: url("assets/bg/topo.svg");
+    --backdrop-color: #2e3440;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--backdrop-color) var(--backdrop) center / cover fixed;
+    font-family: "Fira Sans Condensed", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+pre,
+code,
+kbd,
+samp {
+    font-family: "CaskaydiaCove", ui-monospace, monospace;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 1px;
+}
+
+h1 {
+    font-size: 1.5em;
+    margin: 0 0 0.6em;
+}
+
+h2 {
+    font-size: 1.15em;
+    margin: 0 0 1em;
+}
+
+section > h2 {
+    margin: calc(-1.25em - 2px) calc(-1em - 2px) 1em;
+    padding: calc(0.4em + 2px) calc(1em + 2px) 0.4em;
+    border-radius: 5px 5px 0 0;
+    background: var(--title);
+    color: var(--paper);
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+section > h2 svg {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.card {
+    min-width: 0;
+    padding: 1.25em 1em;
+    border: 2px solid var(--title);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--paper) 45%, transparent);
+    backdrop-filter: blur(6px) saturate(1.2);
+    box-shadow: 0 6px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.where {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    width: fit-content;
+    margin: 0.2em 0;
+    padding: 0 0.4em;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--title) 15%, transparent);
+    color: var(--title);
+    font-size: 0.85em;
+    font-weight: 700;
+}
+
+.where::before {
+    content: "";
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' x2='21' y1='22' y2='22'/%3E%3Cline x1='6' x2='6' y1='18' y2='11'/%3E%3Cline x1='10' x2='10' y1='18' y2='11'/%3E%3Cline x1='14' x2='14' y1='18' y2='11'/%3E%3Cline x1='18' x2='18' y1='18' y2='11'/%3E%3Cpolygon points='12 2 20 7 4 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}

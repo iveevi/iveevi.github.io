@@ -1,0 +1,9 @@
+title = "Geometry Field Splatting with Gaussian Surfels"
+year = 2025
+authors = ["Kaiwen Jiang", "Venkataram Sivaram", "Cheng Peng", "Ravi Ramamoorthi"]
+venue = "CVPR 2025"
+logo = "cvf"
+link = "https://openaccess.thecvf.com/content/CVPR2025/html/Jiang_Geometry_Field_Splatting_with_Gaussian_Surfels_CVPR_2025_paper.html"
+thumb = "surfels.webp"
+areas = { neural = 0.6, realtime = 0.2, appearance = 0.2 }
+summary = "This paper derives a more precise splatting technique for Gaussian surfels, improving reconstruction of opaque surfaces."

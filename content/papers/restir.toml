@@ -1,0 +1,9 @@
+title = "Parameter-space ReSTIR for Differentiable and Inverse Rendering"
+year = 2023
+authors = ["Wesley Chang", "Venkataram Sivaram", "Derek Nowrouzezahrai", "Toshiya Hachisuka", "Ravi Ramamoorthi", "Tzu-Mao Li"]
+venue = "ACM SIGGRAPH 2023 Conference Proceedings"
+logo = "siggraph"
+link = "https://weschang.com/publications/restir-dr/"
+thumb = "restir.webp"
+areas = { realtime = 0.5, appearance = 0.5 }
+summary = "Gradients from differentiable rendering are temporally correlated, which ReSTIR can exploit to accelerate convergence during inverse rendering."
