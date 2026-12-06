@@ -2,7 +2,8 @@ const stack = document.querySelector(".stack"), drawer = document.getElementById
 const near = (e) => {
     if (e.pointerType !== "mouse") return;
     const r = egg.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-    egg.style.setProperty("--near", Math.max(0, Math.min(1, (150 - d) / 110)).toFixed(3));
+    const v = Math.max(0, Math.min(1, (150 - d) / 110)).toFixed(2);
+    if (v !== egg.style.getPropertyValue("--near")) egg.style.setProperty("--near", v);
 };
 addEventListener("pointermove", near, { passive: true });
 egg.addEventListener("click", () => {

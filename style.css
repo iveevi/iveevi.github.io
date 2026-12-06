@@ -437,8 +437,8 @@ section.focused .games {
     left: 0;
     z-index: 30;
     background: color-mix(in srgb, var(--paper) 72%, transparent);
-    backdrop-filter: blur(6px);
     pointer-events: none;
+    will-change: transform, opacity;
     visibility: hidden;
 }
 
@@ -729,4 +729,50 @@ section.focused::backdrop {
     text-align: right;
     font-size: 0.8em;
     color: var(--muted);
+}
+
+#sheet {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: transparent;
+    color: inherit;
+}
+
+#sheet::backdrop {
+    background: transparent;
+}
+
+body > main {
+    transition: opacity 0.22s, visibility 0s;
+}
+
+body.sheet-open {
+    overflow: hidden;
+}
+
+body.sheet-open > main {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s, visibility 0s 0.22s;
+}
+
+body.sheet-open > .tet-tip {
+    visibility: hidden !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > main,
+    body.sheet-open > main {
+        transition: none;
+    }
 }

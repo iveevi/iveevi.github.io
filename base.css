@@ -11,8 +11,10 @@
     --accent: #5e81ac;
     --title: #4c566a;
     --rail: color-mix(in srgb, #4c566a 35%, transparent);
-    --backdrop: url("assets/bg/topo.svg");
-    --backdrop-color: #2e3440;
+    --backdrop: url("assets/bg/topo.webp");
+    --backdrop-blur: url("assets/bg/topo-blur.webp");
+    --backdrop-color: #e4e8ef;
+    --card-tint: 25%;
 }
 
 body {
@@ -20,7 +22,8 @@ body {
     color: var(--ink);
     background: var(--backdrop-color) var(--backdrop) center / cover fixed;
     font-family: "Fira Sans Condensed", sans-serif;
-    font-size: 18px;
+    /* 18px on a 2560x1350 viewport (4K at 1.5x), scaled to keep those proportions elsewhere */
+    font-size: clamp(16px, min(18vw / 25.6, 18vh / 13.5), 28px);
     line-height: 1.5;
 }
 
@@ -80,8 +83,9 @@ section > h2 svg {
     padding: 1.25em 1em;
     border: 2px solid var(--title);
     border-radius: 5px;
-    background: color-mix(in srgb, var(--paper) 45%, transparent);
-    backdrop-filter: blur(6px) saturate(1.2);
+    background:
+        linear-gradient(color-mix(in srgb, var(--paper) var(--card-tint), transparent) 0 0),
+        var(--backdrop-blur) center / cover fixed var(--backdrop-color);
     box-shadow: 0 6px 30px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 

@@ -28,7 +28,8 @@ const P = items.map((li) => {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let hp = 0, last = -1, axis = -1, th = 0.5, ph = 0.35, W = 0, H = 0, S = 0, dpr = 1, drag = null, hover = -1, outside = false, turn = null, spin = 0, ex = 0, exTo = 0, shown = [];
 const dimP = P.map(() => 1), dimA = AX.map(() => 1), grow = P.map(() => 0), growA = AX.map(() => 0);
-const ease = (v, to, k) => v + (to - v) * (still.matches ? 1 : k);
+let fr = 1, prev = 0;
+const ease = (v, to, k) => v + (to - v) * (still.matches ? 1 : 1 - (1 - k) ** fr);
 const off = (fi) => fi >= 0 ? mul(F[fi].n, ex) : [0, 0, 0];
 const rot = (p) => { const c = Math.cos(th), s = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph); const x = p[0] * c + p[2] * s, z = -p[0] * s + p[2] * c; return [x, p[1] * cp - z * sp, p[1] * sp + z * cp]; };
 const PH = 1.2, EX = 0.2, SH = 1.7, M = 28;
@@ -157,10 +158,13 @@ function draw() {
         ctx.globalAlpha = 1;
     });
 }
-function tick() {
+function tick(now) {
+    fr = prev ? Math.min(4, (now - prev) / (1000 / 60)) : 1; prev = now;
+    requestAnimationFrame(tick);
+    if ((!seen && !docked) || document.body.classList.contains("sheet-open")) return;
     if (turn !== null && still.matches) { th = turn; spin = 0; }
-    else if (turn !== null) { spin += Math.atan2(Math.sin(turn - th), Math.cos(turn - th)) * 0.0025 - spin * 0.1; th += spin; }
-    else if (!drag) { spin = ease(spin, hover < 0 && !still.matches ? 0.004 : 0, 0.03); th += spin; }
+    else if (turn !== null) { spin += (Math.atan2(Math.sin(turn - th), Math.cos(turn - th)) * 0.0025 - spin * 0.1) * fr; th += spin * fr; }
+    else if (!drag) { spin = ease(spin, hover < 0 && !still.matches ? 0.004 : 0, 0.03); th += spin * fr; }
     ex = ease(ex, exTo, 0.06);
     if (hover >= 0) { if (last !== hover) hp = 0; last = hover; }
     hp = ease(hp, hover >= 0 ? 1 : 0, 0.08);
@@ -169,19 +173,21 @@ function tick() {
     AX.forEach((a, i) => { dimA[i] = ease(dimA[i], sel && !sel.used.has(i) ? 0.3 : 1, 0.07); growA[i] = ease(growA[i], sel && sel.used.has(i) ? 1 : 0, 0.1); });
     draw();
     place();
-    requestAnimationFrame(tick);
 }
 const tip = new Image();
 tip.className = "tet-tip"; tip.alt = ""; tip.setAttribute("aria-hidden", "true"); document.body.append(tip);
-let tipFor = -1;
+let tipFor = -1, tipW = 0, tx = 0, ty = 0;
 function place() {
-    if (hp < 0.01 || last < 0) { tip.style.visibility = "hidden"; return; }
-    if (tipFor !== last) { tipFor = last; tip.src = P[last].thumb; }
-    const b = cv.getBoundingClientRect();
-    tip.style.width = Math.round(P[last].li.querySelector("img").offsetWidth * 0.7) + "px";
-    tip.style.visibility = "visible"; tip.style.opacity = 0.8 * hp;
-    const [x, y] = tipAt(shown.find((x) => x.i === last).q, tip.offsetWidth, tip.offsetHeight);
-    tip.style.transform = `translate(${b.left + x}px, ${b.top + y + (1 - hp) * 6}px)`;
+    if (hp < 0.01 || last < 0) { if (tipFor >= 0) { tipFor = -1; tip.style.visibility = "hidden"; } return; }
+    const fresh = tipFor !== last;
+    if (fresh) { tipFor = last; tip.src = P[last].thumb; tip.style.visibility = "visible"; }
+    const w = Math.round(spotW);
+    if (w !== tipW) { tipW = w; tip.style.width = w + "px"; }
+    const b = cv.getBoundingClientRect(), [x, y] = tipAt(shown.find((s) => s.i === last).q, w, spotH);
+    const k = fresh || still.matches ? 1 : 1 - 0.78 ** fr;
+    tx += (x - tx) * k; ty += (y - ty) * k;
+    tip.style.opacity = 0.8 * hp;
+    tip.style.transform = `translate(${b.left + tx}px, ${b.top + ty + (1 - hp) * 6}px)`;
 }
 const mark = (i) => P.forEach((p, k) => p.li.classList.toggle("lit", k === i));
 const hit = (e) => { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; for (let k = shown.length - 1; k >= 0; k--) if (Math.hypot(shown[k].q[0] - x, shown[k].q[1] - y) < 11) return shown[k].i; return -1; };
@@ -191,7 +197,7 @@ cv.addEventListener("pointermove", (e) => {
     if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 3) drag.moved = true; th = drag.th + dx * 0.012; ph = Math.max(-PH, Math.min(PH, drag.ph + dy * 0.012)); return; }
     hover = hit(e); outside = false; mark(hover); cv.style.cursor = hover < 0 ? "grab" : "pointer";
 });
-cv.addEventListener("pointerup", (e) => { if (e.button === 2) { exTo = 0; return; } const moved = drag && drag.moved; drag = null; if (moved) wrap(); if (!moved) { const h = hit(e); if (h >= 0) location.href = P[h].href; } });
+cv.addEventListener("pointerup", (e) => { if (e.button === 2) { exTo = 0; return; } const moved = drag && drag.moved; drag = null; if (moved) wrap(); if (!moved) { const h = hit(e); if (h >= 0) P[h].li.querySelector("a").click(); } });
 cv.addEventListener("pointerleave", () => { if (!outside) { hover = -1; mark(-1); } exTo = 0; });
 let seen = true, docked = false, undock = 0;
 function dock(on) {
