@@ -80,15 +80,18 @@ def awards(home, refs):
 
 
 def experience(home, refs):
+    # Newest first, so each year's marker closes its group like a tick on a ruler.
     rows, last = [], None
     for e in home["experience"]:
-        if e["year"] != last:
-            rows.append(f'<li class="year" data-year="{e["year"]}"></li>')
-            last = e["year"]
+        if last is not None and e["year"] != last:
+            rows.append(f'<li class="year" data-year="{last}"></li>')
+        last = e["year"]
         rows.append(
             f'<li data-season="{attr(e["season"])}"><div><span class="role">{inline(e["role"])}</span> '
             f'<span class="team">{inline(e["team"])}</span>{where(e["where"])}</div>{logo(refs, e["logo"])}</li>'
         )
+    if last is not None:
+        rows.append(f'<li class="year" data-year="{last}"></li>')
     return "\n".join(rows)
 
 

@@ -87,13 +87,16 @@ time {
     main {
         height: 100vh;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: repeat(5, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 4fr) minmax(0, 3.5fr) minmax(0, 0.5fr) minmax(0, 2fr);
         grid-template-areas:
-            "about research"
             "about research"
             "awards other-work"
             "awards stack"
             "experience stack";
+    }
+
+    main:has(> .stack.open) {
+        grid-template-rows: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr);
     }
 
     #about {
@@ -148,11 +151,17 @@ time {
 @media (min-width: 110em) {
     main {
         grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 0.5fr) repeat(2, minmax(0, 1fr));
         grid-template-areas:
             "about research other-work"
+            "awards research other-work"
             "awards research stack"
+            "experience research stack"
             "experience research stack";
+    }
+
+    main:has(> .stack.open) {
+        grid-template-rows: auto minmax(0, 0.4fr) minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -753,7 +762,7 @@ section.focused::backdrop {
 }
 
 body > main {
-    transition: opacity 0.22s, visibility 0s;
+    transition: opacity 0.22s, visibility 0s, grid-template-rows 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 body.sheet-open {
