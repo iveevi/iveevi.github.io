@@ -5,6 +5,8 @@ Source for my personal homepage. `python3 build.py` writes the site to `_site/`;
 
 ## License
 
+The MIT license GitHub shows covers the code only.
+
 - **Code** (`*.py`, `*.js`, `*.css`, `templates/`): [MIT](LICENSE).
 - **Content** I created (text in `content/`, photos in `assets/gallery/`,
   backgrounds in `assets/bg/`): [CC BY 4.0](LICENSE-CONTENT).
