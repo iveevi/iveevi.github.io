@@ -183,6 +183,17 @@ time {
     white-space: nowrap;
 }
 
+.bio p.rights {
+    margin-top: 1.25em;
+    text-align: left;
+    font-size: 0.8em;
+    color: var(--muted);
+}
+
+.bio p.rights a {
+    color: inherit;
+}
+
 .bio p:first-of-type {
     margin-top: 0;
 }
