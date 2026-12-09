@@ -44,10 +44,10 @@ const BOX = (() => {
     }
     return b;
 })();
-let CY = 0;
+let CX = 0, CY = 0;
 function size() {
     dpr = Math.min(2, devicePixelRatio || 1);
-    W = cv.clientWidth; S = Math.min(Math.min(W, 640) * 0.4, (W / 2 - M) / BOX.x); H = Math.round(S * (BOX.top + BOX.bot) + 2 * M); CY = M + S * BOX.top;
+    W = cv.clientWidth; S = Math.min(Math.min(W, 640) * 0.4, (W / 2 - M) / BOX.x); H = Math.round(S * (BOX.top + BOX.bot) + 2 * M); CY = M + S * BOX.top; CX = cv.classList.contains("docked") ? W / 2 : W - 12 - S * BOX.x;
     cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
     wrap();
 }
@@ -62,7 +62,7 @@ let cone = [];
 const edge = (y) => { let x = Infinity; cone.forEach((a, i) => { const b = cone[(i + 1) % cone.length]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) x = Math.min(x, a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])); }); return x; };
 let spots = [], spotW = 0, spotH = 0;
 function ring(q, w, h) {
-    const C = [W / 2, CY], ax = w / 2 + 16, ay = h / 2 + 16;
+    const C = [CX, CY], ax = w / 2 + 16, ay = h / 2 + 16;
     const c = Math.abs(C[0] - q[0]) >= ax || Math.abs(C[1] - q[1]) >= ay ? [clamp(C[0], q[0] - ax, q[0] + ax), clamp(C[1], q[1] - ay, q[1] + ay)] : Math.abs(ax - Math.abs(C[0] - q[0])) <= Math.abs(ay - Math.abs(C[1] - q[1])) ? [q[0] + (C[0] >= q[0] ? ax : -ax), C[1]] : [C[0], q[1] + (C[1] >= q[1] ? ay : -ay)];
     return [clamp(c[0] - w / 2, 4, W - w - 4), clamp(c[1] - h / 2, 4, H - h - 4)];
 }
@@ -81,7 +81,7 @@ function wrap() {
     const img = P[0].li.querySelector("img"), tw = img.offsetWidth * 0.7, thh = tw * img.getAttribute("height") / img.getAttribute("width");
     for (let i = 0; i < 120; i++) for (const e of [0, EX]) {
         const t = i / 120 * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t), k2 = S / (1 + e * SH);
-        const at = (v) => { const x = v[0] * c + v[2] * sn, z = -v[0] * sn + v[2] * c; return [W / 2 + x * k2, CY - (v[1] * cp - z * sp) * k2]; };
+        const at = (v) => { const x = v[0] * c + v[2] * sn, z = -v[0] * sn + v[2] * c; return [CX + x * k2, CY - (v[1] * cp - z * sp) * k2]; };
         for (const f of F) for (const k of f.v) shell.push(at(add(V[k], mul(f.n, e))));
         for (const p of P) dots.push(at(add(p.p, p.face >= 0 ? mul(F[p.face].n, e) : [0, 0, 0])));
     }
@@ -108,7 +108,7 @@ function fit() {
 function draw() {
     const s = S / (1 + ex * SH), split = ex > 0.002;
     const cy = CY;
-    const proj = (p) => { const q = rot(p); return [W / 2 + q[0] * s, cy - q[1] * s, q[2]]; };
+    const proj = (p) => { const q = rot(p); return [CX + q[0] * s, cy - q[1] * s, q[2]]; };
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const faces = F.map((f, i) => ({ f, q: f.v.map((k) => proj(add(V[k], off(i)))), front: rot(f.n)[2] > 0 }));
@@ -208,9 +208,10 @@ function dock(on) {
         docked = true;
         cv.classList.remove("leaving");
         cv.classList.add("docked");
+        size();
     } else {
         cv.classList.add("leaving");
-        undock = setTimeout(() => { docked = false; cv.classList.remove("docked", "leaving"); slot.style.height = ""; }, still.matches ? 0 : 300);
+        undock = setTimeout(() => { docked = false; cv.classList.remove("docked", "leaving"); slot.style.height = ""; size(); }, still.matches ? 0 : 300);
     }
 }
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) dock(false); }).observe(slot);

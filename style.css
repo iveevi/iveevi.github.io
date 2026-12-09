@@ -67,7 +67,7 @@ time {
 
 #tet-slot {
     float: right;
-    width: 40%;
+    width: min(40%, 18.5em);
     shape-margin: 1.25em;
 }
 
@@ -84,10 +84,16 @@ time {
 }
 
 @media (min-width: 60em) {
+    body {
+        --span: 104;
+        --rise: 64;
+        font-size: clamp(13px, min(100vw / var(--span), 100vh / var(--rise)), 32px);
+    }
+
     main {
-        height: 100vh;
+        height: max(100vh, var(--rise) * 1em);
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: minmax(0, 4fr) minmax(0, 3.5fr) minmax(0, 0.5fr) minmax(0, 2fr);
+        grid-template-rows: auto minmax(0, 3.5fr) minmax(0, 0.5fr) minmax(0, 2fr);
         grid-template-areas:
             "about research"
             "awards other-work"
@@ -96,7 +102,7 @@ time {
     }
 
     main:has(> .stack.open) {
-        grid-template-rows: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr);
+        grid-template-rows: auto minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr);
     }
 
     #about {
@@ -148,7 +154,12 @@ time {
     }
 }
 
-@media (min-width: 110em) {
+@media (min-width: 100em) and (min-aspect-ratio: 16 / 9) {
+    body {
+        --span: 142;
+        --rise: 74;
+    }
+
     main {
         grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 0.5fr) repeat(2, minmax(0, 1fr));
