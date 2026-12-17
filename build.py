@@ -72,27 +72,31 @@ def thumb(file):
     return f'<img src="assets/thumbs/{file}" alt="" width="240" height="150" loading="lazy">'
 
 
+def ruled(items, row):
+    rows, last = [], None
+    for item in items:
+        if last is not None and item["year"] != last:
+            rows.append(f'<li class="year" data-year="{last}"></li>')
+        last = item["year"]
+        rows.append(row(item))
+    if last is not None:
+        rows.append(f'<li class="year" data-year="{last}"></li>')
+    return "\n".join(rows)
+
+
 def awards(home, refs):
-    return "\n".join(
-        f'<li{year}><div>{inline(a["title"])}{where(a["where"])}</div>{logo(refs, a["logo"])}</li>'
-        for a, year in dated(home["awards"])
+    return ruled(
+        home["awards"],
+        lambda a: f'<li><div>{inline(a["title"])}{where(a["where"])}</div>{logo(refs, a["logo"])}</li>',
     )
 
 
 def experience(home, refs):
-    # Newest first, so each year's marker closes its group like a tick on a ruler.
-    rows, last = [], None
-    for e in home["experience"]:
-        if last is not None and e["year"] != last:
-            rows.append(f'<li class="year" data-year="{last}"></li>')
-        last = e["year"]
-        rows.append(
-            f'<li data-season="{attr(e["season"])}"><div><span class="role">{inline(e["role"])}</span> '
-            f'<span class="team">{inline(e["team"])}</span>{where(e["where"])}</div>{logo(refs, e["logo"])}</li>'
-        )
-    if last is not None:
-        rows.append(f'<li class="year" data-year="{last}"></li>')
-    return "\n".join(rows)
+    return ruled(
+        home["experience"],
+        lambda e: f'<li data-season="{attr(e["season"])}"><div><span class="role">{inline(e["role"])}</span> '
+        f'<span class="team">{inline(e["team"])}</span>{where(e["where"])}</div>{logo(refs, e["logo"])}</li>',
+    )
 
 
 def href(slug, paper):

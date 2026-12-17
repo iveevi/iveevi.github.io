@@ -734,6 +734,7 @@ section.focused::backdrop {
     color: var(--muted);
 }
 
+#awards li.year,
 #experience li.year {
     min-height: 1.5em;
     margin-bottom: 0;

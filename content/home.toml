@@ -6,7 +6,7 @@ linkedin = "venkataram-sivaram-65a36a226"
 
 bio = [
 """
-Hi! I’m a second-year PhD student at the Computer Science and Artificial Intelligence Lab (CSAIL) at MIT, \
+Hi! I'm a second-year PhD student at [MIT CSAIL](https://www.csail.mit.edu/), \
 advised by Professors [Fredo Durand](https://people.csail.mit.edu/fredo/) and \
 [Jonathan Ragan-Kelley](https://people.csail.mit.edu/jrk/). Previously, I was advised by Professors \
 [Ravi Ramamoorthi](https://cseweb.ucsd.edu/~ravir) and [Tzu-Mao Li](https://cseweb.ucsd.edu/~tzli/) at the \
@@ -14,7 +14,7 @@ advised by Professors [Fredo Durand](https://people.csail.mit.edu/fredo/) and \
 UC San Diego in Spring 2025, earning a B.S. in Computer Science with Honors (highest distinction) and a minor in Mathematics.
 """,
 """
-I’m passionate about getting pretty images onto a screen (fast!) and the programs we write to do it. \
+I'm passionate about getting pretty images onto a screen (fast!) and the programs we write to do it. \
 To this end, my research interests span a couple of areas within and adjacent to computer graphics: \
 [appearance modeling](area:appearance), as a foundation for accurately mimicking the natural world; \
 [real-time rendering](area:realtime), to translate these models into tractable algorithms for interactive applications; \
@@ -23,7 +23,7 @@ and most recently, [programming systems](area:systems) to make it easier to writ
 for all of these use cases.
 """,
 """
-I have reviewed articles for [ACM SIGGRAPH](https://www.siggraph.org/), [ACM SIGGRAPH Asia](https://asia.siggraph.org/), \
+Since 2024, I have reviewed articles for [ACM SIGGRAPH](https://www.siggraph.org/), [ACM SIGGRAPH Asia](https://asia.siggraph.org/), \
 [ACM Transactions on Graphics](https://dl.acm.org/journal/tog) and [Eurographics](https://www.eg.org/).
 """,
 ]
