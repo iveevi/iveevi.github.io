@@ -1,4 +1,4 @@
-const stack = document.querySelector(".stack"), drawer = document.getElementById("games-drawer"), egg = document.querySelector(".egg");
+const games = document.getElementById("games"), egg = document.querySelector(".egg");
 const near = (e) => {
     if (e.pointerType !== "mouse") return;
     const r = egg.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
@@ -8,8 +8,9 @@ const near = (e) => {
 addEventListener("pointermove", near, { passive: true });
 egg.addEventListener("click", () => {
     removeEventListener("pointermove", near);
-    stack.classList.add("open");
-    drawer.inert = false;
+    games.hidden = false;
+    games.focus({ preventScroll: true });
+    games.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     egg.classList.add("gone");
-    setTimeout(() => egg.remove(), 300);
+    setTimeout(() => egg.parentElement.remove(), 300);
 }, { once: true });

@@ -50,53 +50,31 @@ def paragraphs(s):
     return "\n".join(f"<p>{inline(p)}</p>" for p in re.split(r"\n\s*\n", s.strip()))
 
 
-def where(s):
-    return '<span class="where">' + ' <span class="sep">/</span> '.join(map(inline, s.split(" / "))) + "</span>"
+def row(title, meta, when):
+    return f'<li><div><div class="title">{inline(title)}</div><div class="meta">{inline(meta)}</div></div><time>{when}</time></li>'
 
 
-def logo(refs, key, alt=None):
-    entry = refs["logos"][key]
-    alt = attr(alt or entry["name"])
-    return f'<img class="venue" src="assets/logos/{entry["file"]}" alt="{alt}" title="{alt}">'
+def transparent(file):
+    head = (ROOT / "assets" / "thumbs" / file).read_bytes()[:25]
+    return bool((head[12:16] == b"VP8X" and head[20] & 0x10) or (head[12:16] == b"VP8L" and head[24] & 0x10))
 
 
-def dated(items):
-    last = None
-    for item in items:
-        first = item["year"] != last
-        last = item["year"]
-        yield item, f' data-year="{item["year"]}"' if first else ""
-
-
-def thumb(file):
-    return f'<img src="assets/thumbs/{file}" alt="" width="240" height="150" loading="lazy">'
-
-
-def ruled(items, row):
-    rows, last = [], None
-    for item in items:
-        if last is not None and item["year"] != last:
-            rows.append(f'<li class="year" data-year="{last}"></li>')
-        last = item["year"]
-        rows.append(row(item))
-    if last is not None:
-        rows.append(f'<li class="year" data-year="{last}"></li>')
-    return "\n".join(rows)
-
-
-def awards(home, refs):
-    return ruled(
-        home["awards"],
-        lambda a: f'<li><div>{inline(a["title"])}{where(a["where"])}</div>{logo(refs, a["logo"])}</li>',
+def teaser(refs, file, logo, venue, year):
+    name = attr(venue)
+    inset = " inset" if transparent(file) else ""
+    return (
+        f'<div class="teaser{inset}"><img src="assets/thumbs/{file}" alt="" width="640" height="400" loading="lazy">'
+        f'<div class="stamp"><img src="assets/logos/{refs["logos"][logo]["file"]}" alt="{name}" title="{name}">'
+        f"<time>{year}</time></div></div>"
     )
 
 
-def experience(home, refs):
-    return ruled(
-        home["experience"],
-        lambda e: f'<li data-season="{attr(e["season"])}"><div><span class="role">{inline(e["role"])}</span> '
-        f'<span class="team">{inline(e["team"])}</span>{where(e["where"])}</div>{logo(refs, e["logo"])}</li>',
-    )
+def awards(home):
+    return "\n".join(row(a["title"], a["where"], a["year"]) for a in home["awards"])
+
+
+def experience(home):
+    return "\n".join(row(e["role"], f'{e["team"]}, {e["where"]}', f'{e["season"]} {e["year"]}') for e in home["experience"])
 
 
 def href(slug, paper):
@@ -118,49 +96,31 @@ def authors_linked(paper, me, refs):
 
 
 def research(home, papers, refs):
-    rows = []
-    for p, year in dated([papers[s] | {"slug": s} for s in home["research"]]):
-        slug = p["slug"]
+    def one(slug):
+        p = papers[slug]
         weights = " ".join(f'{p["areas"].get(a, 0):g}' for a in AREAS)
-        rows.append(
-            f'<li{year} data-w="{weights}"><a class="title" href="{href(slug, p)}">{inline(p["title"])}</a>{thumb(p["thumb"])}'
-            f'<div><p class="authors">{authors_short(p, home["name"])}</p>{where(p["venue"])}<p class="desc">{inline(p["summary"])}</p></div>'
-            f'{logo(refs, p["logo"], p["venue"])}</li>'
+        return (
+            f'<li class="frost" data-w="{weights}">{teaser(refs, p["thumb"], p["logo"], p["venue"], p["year"])}<a class="title" href="{href(slug, p)}">{inline(p["title"])}</a>'
+            f'<div class="authors">{authors_short(p, home["name"])}</div></li>'
         )
-    return "\n".join(rows)
+
+    return "\n".join(map(one, home["research"]))
 
 
 def other_work(home, refs):
     return "\n".join(
-        f'<li{year}><a class="title" href="{o["link"]}">{inline(o["title"])}</a>{thumb(o["thumb"])}'
-        f'<div>{where(o["where"])}<p class="desc">{inline(o["summary"])}</p></div>{logo(refs, o["logo"])}</li>'
-        for o, year in dated(home["other_work"])
+        f'<li class="frost">{teaser(refs, o["thumb"], o["logo"], refs["logos"][o["logo"]]["name"], o["year"])}<a class="title" href="{o["link"]}">{inline(o["title"])}</a>'
+        f'<div class="meta">{inline(o["where"].split(" / ")[-1])}</div></li>'
+        for o in home["other_work"]
     )
 
 
-def rows(items, aspect, per_row=2.8):
-    ars = [aspect(x) for x in items]
-    k = max(1, round(sum(ars) / per_row))
-    target = sum(ars) / k
-    best = {0: (0.0, [])}
-    for j in range(k):
-        best = {
-            e: min((best[b][0] + (sum(ars[b:e]) - target) ** 2, best[b][1] + [e]) for b in best if b < e)
-            for e in range(j + 1, len(ars) + 1)
-        }
-    cuts = [0] + best[len(ars)][1]
-    return [items[x:y] for x, y in zip(cuts, cuts[1:])]
-
-
 def photos(media):
-    def img(p):
-        return (
-            f'<img src="assets/gallery/{p["file"]}" alt="{attr(p["caption"])}" title="{attr(p["caption"])}" '
-            f'width="{p["width"]}" height="{p["height"]}" style="--w: {p["width"]}; --h: {p["height"]}" loading="lazy">'
-        )
-
     return "\n".join(
-        "<div>" + "".join(map(img, row)) + "</div>" for row in rows(media["photos"], lambda p: p["width"] / p["height"])
+        f'<button type="button" class="photo" style="--w: {p["width"]}; --h: {p["height"]}">'
+        f'<img src="assets/gallery/{p["file"]}" alt="{attr(p["caption"])}" title="{attr(p["caption"])}" '
+        f'width="{p["width"]}" height="{p["height"]}" loading="lazy"></button>'
+        for p in media["photos"]
     )
 
 
@@ -260,8 +220,8 @@ def build(dev=False):
                 "github": home["github"],
                 "linkedin": home["linkedin"],
                 "bio": "\n".join(bio),
-                "awards": awards(home, refs),
-                "experience": experience(home, refs),
+                "awards": awards(home),
+                "experience": experience(home),
                 "research": research(home, papers, refs),
                 "other_work": other_work(home, refs),
                 "photos": photos(media),

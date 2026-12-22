@@ -19,4 +19,3 @@ The MIT license GitHub shows covers the code only.
   published versions may be copyrighted by their publishers (ACM, IEEE).
 - `assets/logos/`: trademarks of their respective organizations.
 - `assets/face.jpg`, `assets/face-nord.png`: photos of me.
-- `assets/fonts/`: Caskaydia Cove, under the SIL Open Font License.

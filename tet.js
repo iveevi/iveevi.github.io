@@ -1,5 +1,5 @@
 {
-const slot = document.getElementById("tet-slot"), bio = slot.parentElement, cv = document.getElementById("tet"), ctx = cv.getContext("2d");
+const slot = document.getElementById("tet-slot"), cv = document.getElementById("tet"), ctx = cv.getContext("2d");
 const items = [...document.querySelectorAll("li[data-w]")];
 const AX = [
     { name: "Neural graphics", c: [191, 97, 106] },
@@ -17,9 +17,8 @@ const E = [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [3, 1]];
 const P = items.map((li) => {
     const raw = li.dataset.w.split(" ").map(Number), t = raw.reduce((a, b) => a + b, 0), w = raw.map((x) => x / t);
     const used = new Set(w.map((x, i) => x > 0 ? i : -1).filter((i) => i >= 0));
-    const a = li.querySelector("a");
     return {
-        li, used, w, thumb: li.querySelector("img").src, title: a.textContent, href: a.href,
+        li, used, w, thumb: li.querySelector("img").src,
         face: F.findIndex((f) => [...used].every((i) => f.v.includes(i))),
         p: [0, 1, 2].map((k) => w.reduce((s, x, i) => s + x * V[i][k], 0)),
         c: [0, 1, 2].map((k) => Math.round(w.reduce((s, x, i) => s + x * AX[i].c[k], 0))),
@@ -47,7 +46,7 @@ const BOX = (() => {
 let CX = 0, CY = 0;
 function size() {
     dpr = Math.min(2, devicePixelRatio || 1);
-    W = cv.clientWidth; S = Math.min(Math.min(W, 640) * 0.4, (W / 2 - M) / BOX.x); H = Math.round(S * (BOX.top + BOX.bot) + 2 * M); CY = M + S * BOX.top; CX = cv.classList.contains("docked") ? W / 2 : W - 12 - S * BOX.x;
+    W = cv.clientWidth; S = Math.min(Math.min(W, 640) * 0.4, (W / 2 - M) / BOX.x); H = Math.round(S * (BOX.top + BOX.bot) + 2 * M); CY = M + S * BOX.top; CX = W / 2;
     cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
     wrap();
 }
@@ -77,33 +76,17 @@ function spot(q, w, h) {
 }
 const tipAt = (q, w, h) => (Math.abs(w - spotW) < 1 && spot(q, w, h)) || ring(q, w, h);
 function wrap() {
-    const cp = Math.cos(ph), sp = Math.sin(ph), shell = [], dots = [];
-    const img = P[0].li.querySelector("img"), tw = img.offsetWidth * 0.7, thh = tw * img.getAttribute("height") / img.getAttribute("width");
+    const cp = Math.cos(ph), sp = Math.sin(ph), shell = [];
+    const img = P[0].li.querySelector("img"), tw = Math.min(img.offsetWidth * 0.7, W * 0.36), thh = tw * img.getAttribute("height") / img.getAttribute("width");
     for (let i = 0; i < 120; i++) for (const e of [0, EX]) {
         const t = i / 120 * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t), k2 = S / (1 + e * SH);
         const at = (v) => { const x = v[0] * c + v[2] * sn, z = -v[0] * sn + v[2] * c; return [CX + x * k2, CY - (v[1] * cp - z * sp) * k2]; };
         for (const f of F) for (const k of f.v) shell.push(at(add(V[k], mul(f.n, e))));
-        for (const p of P) dots.push(at(add(p.p, p.face >= 0 ? mul(F[p.face].n, e) : [0, 0, 0])));
     }
     cone = hullOf(shell);
     spots = []; spotW = tw; spotH = thh;
     for (let x = tw / 2; x <= W - tw / 2; x += 6) for (let y = thh / 2; y <= H - thh / 2; y += 6)
         if (x - tw / 2 >= edge(y - thh / 2) && x - tw / 2 >= edge(y + thh / 2) && x + tw / 2 <= W - 4) spots.push([x, y]);
-    const pts = [...cone];
-    for (const q of dots) if (!spot(q, tw, thh)) { const [x, y] = ring(q, tw, thh); pts.push([x, y], [x + tw, y], [x, y + thh], [x + tw, y + thh]); }
-    const hull = hullOf(pts);
-    slot.style.shapeOutside = `polygon(${hull.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")}) content-box`;
-    span = [Math.min(...hull.map((p) => p[1])), Math.max(...hull.map((p) => p[1]))];
-    fit();
-}
-let span = [0, 0];
-function fit() {
-    if (getComputedStyle(slot).float === "none") { slot.style.marginTop = slot.style.marginBottom = ""; return; }
-    for (let i = 0; i < 4; i++) {
-        const top = Math.round((bio.clientHeight - (span[1] - span[0])) / 2 - span[0]), bottom = Math.round(span[1] - H);
-        if (slot.style.marginTop === top + "px" && slot.style.marginBottom === bottom + "px") return;
-        slot.style.marginTop = top + "px"; slot.style.marginBottom = bottom + "px";
-    }
 }
 function draw() {
     const s = S / (1 + ex * SH), split = ex > 0.002;
@@ -202,26 +185,26 @@ cv.addEventListener("pointerleave", () => { if (!outside) { hover = -1; mark(-1)
 let seen = true, docked = false, undock = 0;
 function dock(on) {
     clearTimeout(undock);
-    if (on === docked) return;
     if (on) {
+        cv.classList.remove("leaving");
+        if (docked) return;
         slot.style.height = slot.offsetHeight + "px";
         docked = true;
-        cv.classList.remove("leaving");
         cv.classList.add("docked");
         size();
-    } else {
+    } else if (docked) {
         cv.classList.add("leaving");
         undock = setTimeout(() => { docked = false; cv.classList.remove("docked", "leaving"); slot.style.height = ""; size(); }, still.matches ? 0 : 300);
     }
 }
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) dock(false); }).observe(slot);
+new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; if (seen) dock(false); }).observe(slot);
 const areas = [...document.querySelectorAll(".area[data-axis]")];
 const link = (i) => { for (const el of areas) { const k = +el.dataset.axis; el.classList.toggle("lit", i >= 0 && P[i].w[k] > 0); el.classList.toggle("dim", i >= 0 && !(P[i].w[k] > 0)); } };
 P.forEach((p, i) => {
     p.li.addEventListener("mouseenter", () => { link(i); });
     p.li.addEventListener("mouseleave", () => { link(-1); });
-    p.li.addEventListener("mouseenter", () => { hover = i; outside = true; turn = Math.atan2(-p.p[0], p.p[2]); if (!seen) dock(true); else clearTimeout(undock); });
-    p.li.addEventListener("mouseleave", () => { hover = -1; outside = false; turn = null; if (docked) undock = setTimeout(() => dock(false), 700); });
+    p.li.addEventListener("mouseenter", () => { hover = i; outside = true; turn = Math.atan2(-p.p[0], p.p[2]); if (!seen) dock(true); });
+    p.li.addEventListener("mouseleave", () => { hover = -1; outside = false; turn = null; if (docked && !seen) { clearTimeout(undock); undock = setTimeout(() => dock(false), 700); } });
 });
 for (const el of document.querySelectorAll(".area[data-axis]")) {
     const k = +el.dataset.axis;
@@ -229,6 +212,6 @@ for (const el of document.querySelectorAll(".area[data-axis]")) {
     el.addEventListener("mouseenter", () => { axis = k; });
     el.addEventListener("mouseleave", () => { axis = -1; });
 }
-new ResizeObserver(size).observe(cv); new ResizeObserver(wrap).observe(P[0].li.querySelector("img")); new ResizeObserver(fit).observe(bio); size();
+new ResizeObserver(size).observe(cv); new ResizeObserver(wrap).observe(P[0].li.querySelector("img")); size();
 document.fonts.ready.then(() => requestAnimationFrame(tick));
 }

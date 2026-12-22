@@ -1,3 +1,32 @@
+section > h2 {
+    margin: calc(-1.25em - 2px) calc(-1em - 2px) 1em;
+    padding: calc(0.4em + 2px) calc(1em + 2px) 0.4em;
+    border-radius: 5px 5px 0 0;
+    background: var(--title);
+    color: var(--paper);
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+section > h2 svg {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.card {
+    min-width: 0;
+    padding: 1.25em 1em;
+    border: 2px solid var(--title);
+    border-radius: 5px;
+    background:
+        linear-gradient(color-mix(in srgb, var(--paper) var(--card-tint), transparent) 0 0),
+        var(--backdrop-blur) center / cover fixed var(--backdrop-color);
+    box-shadow: 0 6px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
 main {
     box-sizing: border-box;
     max-width: 56em;
@@ -44,21 +73,21 @@ h1 {
     margin: 0;
 }
 
-header .where {
-    width: auto;
+.where {
+    display: flex;
+    align-items: center;
     gap: 0.5em;
     margin: calc(-1.25em / 0.85) calc(-1em / 0.85) calc(1em / 0.85);
     padding: 0.4em calc(1em / 0.85);
     border-bottom: 1px solid var(--rail);
     border-radius: 3px 3px 0 0;
     background: color-mix(in srgb, var(--title) 8%, transparent);
+    color: var(--title);
+    font-size: 0.85em;
+    font-weight: 700;
 }
 
-header .where::before {
-    content: none;
-}
-
-header .where img {
+.where img {
     width: 1.2em;
     height: 1.2em;
 }
